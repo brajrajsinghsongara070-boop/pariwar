@@ -7,1096 +7,615 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Hind:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --gold: #c9a84c;
-    --gold-light: #e8c97a;
-    --cream: #fdf6ec;
-    --deep: #1a0a00;
-    --rose: #b5485a;
-    --bg: #0d0500;
-    --card: rgba(255,245,225,0.05);
-    --border: rgba(201,168,76,0.3);
+    --gold: #c9a84c; --gold-light: #e8c97a; --cream: #fdf6ec;
+    --deep: #1a0a00; --rose: #b5485a; --bg: #0d0500;
+    --card: rgba(255,245,225,0.05); --border: rgba(201,168,76,0.3);
   }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'Hind', sans-serif;
-    background: var(--bg);
-    color: var(--cream);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  /* Decorative background */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Hind',sans-serif; background:var(--bg); color:var(--cream); min-height:100vh; overflow-x:hidden; }
   body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: 
-      radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 80%, rgba(181,72,90,0.08) 0%, transparent 50%);
-    pointer-events: none;
-    z-index: 0;
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background: radial-gradient(ellipse at 20% 20%,rgba(201,168,76,.08) 0%,transparent 50%),
+                radial-gradient(ellipse at 80% 80%,rgba(181,72,90,.08) 0%,transparent 50%);
   }
 
-  /* ===== LOGIN SCREEN ===== */
-  #loginScreen {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-    background: var(--bg);
-  }
-
-  .login-box {
-    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(181,72,90,0.05));
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 50px 40px;
-    width: 360px;
-    max-width: 90vw;
-    text-align: center;
-    backdrop-filter: blur(20px);
-    box-shadow: 0 30px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(201,168,76,0.2);
-    animation: fadeUp 0.8s ease;
-  }
-
-  .login-icon {
-    font-size: 52px;
-    margin-bottom: 10px;
-    display: block;
-  }
-
-  .login-box h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    color: var(--gold);
-    margin-bottom: 6px;
-  }
-
-  .login-box p {
-    color: rgba(253,246,236,0.5);
-    font-size: 13px;
-    margin-bottom: 30px;
-  }
-
-  .input-group {
-    position: relative;
-    margin-bottom: 16px;
-  }
-
-  .input-group input {
-    width: 100%;
-    padding: 14px 18px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    color: var(--cream);
-    font-family: 'Hind', sans-serif;
-    font-size: 15px;
-    outline: none;
-    transition: border-color 0.3s, background 0.3s;
-  }
-
-  .input-group input:focus {
-    border-color: var(--gold);
-    background: rgba(201,168,76,0.08);
-  }
-
-  .input-group input::placeholder { color: rgba(253,246,236,0.3); }
-
-  .btn-login {
-    width: 100%;
-    padding: 14px;
-    background: linear-gradient(135deg, var(--gold), var(--rose));
-    border: none;
-    border-radius: 10px;
-    color: white;
-    font-family: 'Hind', sans-serif;
-    font-size: 16px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: opacity 0.3s, transform 0.2s;
-    margin-top: 6px;
-  }
-
-  .btn-login:hover { opacity: 0.9; transform: translateY(-1px); }
-  .btn-login:active { transform: translateY(0); }
-
-  .error-msg {
-    color: #ff6b6b;
-    font-size: 13px;
-    margin-top: 10px;
-    display: none;
-  }
-
-  .password-hint {
-    margin-top: 20px;
-    padding: 12px;
-    background: rgba(201,168,76,0.08);
-    border-radius: 8px;
-    font-size: 12px;
-    color: rgba(253,246,236,0.4);
-    border: 1px solid rgba(201,168,76,0.15);
-  }
-
-  /* ===== MANAGE PASSWORDS MODAL ===== */
-  #manageModal {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.8);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 200;
-    display: none;
-  }
-
-  .modal-box {
-    background: #1a0d00;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 30px;
-    width: 420px;
-    max-width: 90vw;
-    max-height: 80vh;
-    overflow-y: auto;
-  }
-
-  .modal-box h2 {
-    font-family: 'Playfair Display', serif;
-    color: var(--gold);
-    margin-bottom: 20px;
-    font-size: 20px;
-  }
-
-  .password-list { margin-bottom: 20px; }
-
-  .pwd-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 14px;
-    background: rgba(255,255,255,0.04);
-    border-radius: 8px;
-    margin-bottom: 8px;
-    border: 1px solid var(--border);
-  }
-
-  .pwd-item span { font-size: 14px; color: var(--cream); }
-  .pwd-item .pwd-role { font-size: 12px; color: var(--gold); opacity: 0.7; }
-
-  .btn-del {
-    background: rgba(255,100,100,0.15);
-    border: 1px solid rgba(255,100,100,0.3);
-    color: #ff8080;
-    border-radius: 6px;
-    padding: 4px 10px;
-    cursor: pointer;
-    font-size: 12px;
-  }
-
-  .add-pwd-form {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .add-pwd-form input {
-    flex: 1;
-    padding: 10px 14px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--cream);
-    font-size: 14px;
-    outline: none;
-    min-width: 120px;
-  }
-
-  .btn-add {
-    padding: 10px 18px;
-    background: linear-gradient(135deg, var(--gold), var(--rose));
-    border: none;
-    border-radius: 8px;
-    color: white;
-    cursor: pointer;
-    font-size: 14px;
-  }
-
-  .btn-close-modal {
-    width: 100%;
-    margin-top: 16px;
-    padding: 10px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--cream);
-    cursor: pointer;
-    font-size: 14px;
-  }
-
-  /* ===== MAIN APP ===== */
-  #app { display: none; position: relative; z-index: 1; }
-
-  /* Header */
-  .header {
-    text-align: center;
-    padding: 50px 20px 30px;
-    position: relative;
-  }
-
-  .header-ornament {
-    color: var(--gold);
-    font-size: 22px;
-    letter-spacing: 8px;
-    margin-bottom: 12px;
-    display: block;
-  }
-
-  .header h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(28px, 6vw, 52px);
-    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--rose));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    line-height: 1.2;
-    margin-bottom: 8px;
-  }
-
-  .header p {
-    color: rgba(253,246,236,0.45);
-    font-size: 14px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-  }
-
-  .divider {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    max-width: 300px;
-    margin: 20px auto;
-  }
-
-  .divider::before, .divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(to right, transparent, var(--gold));
-  }
-
-  .divider::after { background: linear-gradient(to left, transparent, var(--gold)); }
-  .divider span { color: var(--gold); font-size: 18px; }
-
-  /* Toolbar */
-  .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 0 20px 20px;
-    justify-content: center;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-
-  .btn {
-    padding: 10px 20px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    cursor: pointer;
-    font-family: 'Hind', sans-serif;
-    font-size: 14px;
-    transition: all 0.25s;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .btn-primary {
-    background: linear-gradient(135deg, var(--gold), var(--rose));
-    border: none;
-    color: white;
-    font-weight: 500;
-  }
-
-  .btn-secondary {
-    background: rgba(201,168,76,0.08);
-    color: var(--gold);
-  }
-
-  .btn-danger {
-    background: rgba(255,100,100,0.08);
-    border-color: rgba(255,100,100,0.3);
-    color: #ff8080;
-  }
-
-  .btn:hover { transform: translateY(-2px); opacity: 0.9; }
-
-  /* Upload Area */
-  .upload-zone {
-    max-width: 700px;
-    margin: 0 auto 30px;
-    padding: 0 20px;
-  }
-
-  .drop-area {
-    border: 2px dashed var(--border);
-    border-radius: 16px;
-    padding: 40px 20px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.3s;
-    background: rgba(201,168,76,0.03);
-  }
-
-  .drop-area:hover, .drop-area.dragover {
-    border-color: var(--gold);
-    background: rgba(201,168,76,0.07);
-  }
-
-  .drop-area p { color: rgba(253,246,236,0.5); font-size: 14px; margin-top: 8px; }
-  .drop-icon { font-size: 36px; display: block; margin-bottom: 8px; }
-  .drop-area input { display: none; }
-
-  /* Stats bar */
-  .stats-bar {
-    max-width: 900px;
-    margin: 0 auto 20px;
-    padding: 12px 24px;
-    background: rgba(201,168,76,0.06);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    display: flex;
-    gap: 24px;
-    flex-wrap: wrap;
-    justify-content: center;
-    font-size: 13px;
-    color: rgba(253,246,236,0.6);
-  }
-
-  .stats-bar span strong { color: var(--gold); }
-
-  /* Gallery Grid */
-  .gallery-container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 16px 60px;
-  }
-
-  .gallery-grid {
-    columns: 3;
-    column-gap: 12px;
-  }
-
-  @media (max-width: 700px) { .gallery-grid { columns: 2; } }
-  @media (max-width: 400px) { .gallery-grid { columns: 1; } }
-
-  .photo-card {
-    break-inside: avoid;
-    margin-bottom: 12px;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background: var(--card);
-    position: relative;
-    cursor: pointer;
-    transition: transform 0.3s, box-shadow 0.3s;
-    animation: fadeUp 0.5s ease both;
-  }
-
-  .photo-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 0 1px var(--gold);
-  }
-
-  .photo-card img {
-    width: 100%;
-    display: block;
-    transition: transform 0.4s;
-  }
-
-  .photo-card:hover img { transform: scale(1.03); }
-
-  .photo-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 50%);
-    opacity: 0;
-    transition: opacity 0.3s;
-    display: flex;
-    align-items: flex-end;
-    padding: 12px;
-    gap: 8px;
-  }
-
-  .photo-card:hover .photo-overlay { opacity: 1; }
-
-  .overlay-btn {
-    padding: 6px 12px;
-    border-radius: 6px;
-    border: none;
-    cursor: pointer;
-    font-size: 12px;
-    font-family: 'Hind', sans-serif;
-    transition: opacity 0.2s;
-  }
-
-  .overlay-btn.download {
-    background: var(--gold);
-    color: var(--deep);
-    font-weight: 500;
-  }
-
-  .overlay-btn.delete {
-    background: rgba(255,80,80,0.8);
-    color: white;
-  }
-
-  .photo-name {
-    font-size: 11px;
-    color: rgba(255,255,255,0.7);
-    flex: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    align-self: flex-end;
-  }
-
-  .empty-state {
-    text-align: center;
-    padding: 80px 20px;
-    color: rgba(253,246,236,0.25);
-  }
-
-  .empty-state .empty-icon { font-size: 64px; margin-bottom: 16px; display: block; }
-  .empty-state p { font-size: 16px; }
-
-  /* Lightbox */
-  #lightbox {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.92);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 300;
-    padding: 20px;
-  }
-
-  #lightbox.active { display: flex; }
-
-  .lightbox-img {
-    max-width: 90vw;
-    max-height: 85vh;
-    border-radius: 8px;
-    object-fit: contain;
-    box-shadow: 0 0 80px rgba(0,0,0,0.8);
-  }
-
-  .lb-close {
-    position: absolute;
-    top: 20px;
-    right: 24px;
-    font-size: 28px;
-    color: white;
-    cursor: pointer;
-    background: rgba(255,255,255,0.1);
-    border: none;
-    border-radius: 50%;
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .lb-download {
-    position: absolute;
-    bottom: 20px;
-    background: linear-gradient(135deg, var(--gold), var(--rose));
-    border: none;
-    border-radius: 10px;
-    padding: 12px 28px;
-    color: white;
-    font-family: 'Hind', sans-serif;
-    font-size: 15px;
-    cursor: pointer;
-    font-weight: 500;
-  }
-
-  .lb-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(255,255,255,0.1);
-    border: none;
-    color: white;
-    font-size: 24px;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s;
-  }
-
-  .lb-nav:hover { background: rgba(201,168,76,0.3); }
-  .lb-prev { left: 16px; }
-  .lb-next { right: 16px; }
-
-  /* Toast */
-  .toast {
-    position: fixed;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: rgba(201,168,76,0.9);
-    color: var(--deep);
-    padding: 10px 22px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 500;
-    opacity: 0;
-    transition: all 0.3s;
-    z-index: 500;
-    pointer-events: none;
-  }
-
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  /* Footer */
-  .footer {
-    text-align: center;
-    padding: 20px;
-    color: rgba(253,246,236,0.2);
-    font-size: 12px;
-    border-top: 1px solid rgba(201,168,76,0.1);
-  }
-
-  /* Logout btn */
-  .logout-btn {
-    position: fixed;
-    top: 16px;
-    right: 16px;
-    z-index: 50;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid var(--border);
-    color: rgba(253,246,236,0.5);
-    padding: 7px 14px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 13px;
-    font-family: 'Hind', sans-serif;
-    transition: all 0.2s;
-  }
-
-  .logout-btn:hover { color: var(--gold); border-color: var(--gold); }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .admin-badge {
-    display: inline-block;
-    background: linear-gradient(135deg, var(--gold), var(--rose));
-    color: white;
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 4px;
-    margin-left: 8px;
-    vertical-align: middle;
-  }
-
-  .select-mode-bar {
-    display: none;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: #1a0d00;
-    border-top: 1px solid var(--border);
-    padding: 14px 20px;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-    z-index: 50;
-  }
-
-  .select-mode-bar.active { display: flex; }
-
-  .photo-card.selected {
-    outline: 3px solid var(--gold);
-  }
-
-  .select-checkbox {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 2px solid white;
-    background: rgba(0,0,0,0.4);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    pointer-events: none;
-  }
-
-  .select-mode-active .select-checkbox { display: flex; }
-  .photo-card.selected .select-checkbox { background: var(--gold); border-color: var(--gold); }
+  /* SETUP */
+  #setupScreen { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:200; background:var(--bg); overflow-y:auto; padding:20px; }
+  .setup-box { background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(181,72,90,.05)); border:1px solid var(--border); border-radius:20px; padding:36px 32px; width:520px; max-width:98vw; box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(201,168,76,.2); }
+  .setup-box h2 { font-family:'Playfair Display',serif; color:var(--gold); font-size:22px; margin-bottom:6px; }
+  .setup-box > p { color:rgba(253,246,236,.5); font-size:13px; margin-bottom:22px; }
+  .step-block { margin-bottom:20px; }
+  .step-label { display:inline-block; background:linear-gradient(135deg,var(--gold),var(--rose)); color:white; font-size:11px; font-weight:600; padding:3px 10px; border-radius:20px; margin-bottom:8px; }
+  .step-block h3 { font-size:15px; color:var(--cream); margin-bottom:5px; }
+  .step-block p { font-size:13px; color:rgba(253,246,236,.5); margin-bottom:5px; }
+  .step-block a { color:var(--gold); }
+  .step-block code { display:block; background:rgba(0,0,0,.4); border:1px solid var(--border); border-radius:6px; padding:8px 12px; font-family:monospace; font-size:12px; color:#a8d8a8; margin:6px 0; word-break:break-all; }
+  .setup-input { width:100%; padding:12px 16px; background:rgba(255,255,255,.05); border:1px solid var(--border); border-radius:10px; color:var(--cream); font-family:'Hind',sans-serif; font-size:14px; outline:none; transition:border-color .3s; margin-bottom:8px; }
+  .setup-input:focus { border-color:var(--gold); background:rgba(201,168,76,.08); }
+  .setup-input::placeholder { color:rgba(253,246,236,.3); }
+  .btn-setup { width:100%; padding:14px; background:linear-gradient(135deg,var(--gold),var(--rose)); border:none; border-radius:10px; color:white; font-family:'Hind',sans-serif; font-size:16px; font-weight:500; cursor:pointer; margin-top:8px; }
+  .btn-setup:hover { opacity:.9; }
+  .hr { border:none; border-top:1px solid var(--border); margin:18px 0; }
+  .setup-note { background:rgba(201,168,76,.07); border:1px solid rgba(201,168,76,.2); border-radius:8px; padding:10px 14px; font-size:12px; color:rgba(253,246,236,.5); margin-top:8px; }
+
+  /* LOGIN */
+  #loginScreen { position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:100; background:var(--bg); }
+  .login-box { background:linear-gradient(135deg,rgba(201,168,76,.1),rgba(181,72,90,.05)); border:1px solid var(--border); border-radius:20px; padding:50px 40px; width:360px; max-width:90vw; text-align:center; box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(201,168,76,.2); animation:fadeUp .8s ease; }
+  .login-icon { font-size:52px; margin-bottom:10px; display:block; }
+  .login-box h1 { font-family:'Playfair Display',serif; font-size:28px; color:var(--gold); margin-bottom:6px; }
+  .login-box > p { color:rgba(253,246,236,.5); font-size:13px; margin-bottom:30px; }
+  .inp { width:100%; padding:14px 18px; background:rgba(255,255,255,.05); border:1px solid var(--border); border-radius:10px; color:var(--cream); font-family:'Hind',sans-serif; font-size:15px; outline:none; transition:border-color .3s; margin-bottom:14px; }
+  .inp:focus { border-color:var(--gold); }
+  .inp::placeholder { color:rgba(253,246,236,.3); }
+  .btn-login { width:100%; padding:14px; background:linear-gradient(135deg,var(--gold),var(--rose)); border:none; border-radius:10px; color:white; font-family:'Hind',sans-serif; font-size:16px; font-weight:500; cursor:pointer; transition:opacity .3s,transform .2s; }
+  .btn-login:hover { opacity:.9; transform:translateY(-1px); }
+  .error-msg { color:#ff6b6b; font-size:13px; margin-top:10px; display:none; }
+
+  /* MODAL */
+  #manageModal { position:fixed; inset:0; background:rgba(0,0,0,.8); display:none; align-items:center; justify-content:center; z-index:300; }
+  .modal-box { background:#1a0d00; border:1px solid var(--border); border-radius:16px; padding:30px; width:420px; max-width:90vw; max-height:80vh; overflow-y:auto; }
+  .modal-box h2 { font-family:'Playfair Display',serif; color:var(--gold); margin-bottom:20px; font-size:20px; }
+  .pwd-item { display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:rgba(255,255,255,.04); border-radius:8px; margin-bottom:8px; border:1px solid var(--border); }
+  .pwd-item span { font-size:14px; } .pwd-role { font-size:12px; color:var(--gold); opacity:.7; }
+  .btn-del { background:rgba(255,100,100,.15); border:1px solid rgba(255,100,100,.3); color:#ff8080; border-radius:6px; padding:4px 10px; cursor:pointer; font-size:12px; }
+  .add-pwd-form { display:flex; gap:8px; flex-wrap:wrap; }
+  .add-pwd-form input { flex:1; padding:10px 14px; background:rgba(255,255,255,.05); border:1px solid var(--border); border-radius:8px; color:var(--cream); font-size:14px; outline:none; min-width:120px; }
+  .btn-add { padding:10px 18px; background:linear-gradient(135deg,var(--gold),var(--rose)); border:none; border-radius:8px; color:white; cursor:pointer; font-size:14px; }
+  .btn-close-modal { width:100%; margin-top:16px; padding:10px; background:rgba(255,255,255,.05); border:1px solid var(--border); border-radius:8px; color:var(--cream); cursor:pointer; font-size:14px; }
+
+  /* APP */
+  #app { display:none; position:relative; z-index:1; }
+  .header { text-align:center; padding:50px 20px 30px; }
+  .header-ornament { color:var(--gold); font-size:22px; letter-spacing:8px; margin-bottom:12px; display:block; }
+  .header h1 { font-family:'Playfair Display',serif; font-size:clamp(28px,6vw,52px); background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--rose)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1.2; margin-bottom:8px; }
+  .header > p { color:rgba(253,246,236,.45); font-size:14px; letter-spacing:2px; text-transform:uppercase; }
+  .divider { display:flex; align-items:center; gap:15px; max-width:300px; margin:20px auto; }
+  .divider::before,.divider::after { content:''; flex:1; height:1px; }
+  .divider::before { background:linear-gradient(to right,transparent,var(--gold)); }
+  .divider::after { background:linear-gradient(to left,transparent,var(--gold)); }
+  .divider span { color:var(--gold); font-size:18px; }
+
+  .gdrive-status { display:inline-flex; align-items:center; gap:6px; font-size:12px; padding:4px 12px; border-radius:20px; margin-bottom:10px; }
+  .gdrive-status.connected { background:rgba(74,222,128,.15); color:#4ade80; border:1px solid rgba(74,222,128,.3); }
+  .gdrive-status.disconnected { background:rgba(255,100,100,.1); color:#ff8080; border:1px solid rgba(255,100,100,.2); }
+  .status-dot { width:7px; height:7px; border-radius:50%; background:currentColor; }
+
+  .toolbar { display:flex; flex-wrap:wrap; gap:10px; padding:0 20px 20px; justify-content:center; max-width:900px; margin:0 auto; }
+  .btn { padding:10px 20px; border-radius:8px; border:1px solid var(--border); cursor:pointer; font-family:'Hind',sans-serif; font-size:14px; transition:all .25s; display:flex; align-items:center; gap:7px; }
+  .btn-primary { background:linear-gradient(135deg,var(--gold),var(--rose)); border:none; color:white; font-weight:500; }
+  .btn-secondary { background:rgba(201,168,76,.08); color:var(--gold); }
+  .btn-danger { background:rgba(255,100,100,.08); border-color:rgba(255,100,100,.3); color:#ff8080; }
+  .btn:hover { transform:translateY(-2px); opacity:.9; }
+
+  .upload-zone { max-width:700px; margin:0 auto 30px; padding:0 20px; }
+  .drop-area { border:2px dashed var(--border); border-radius:16px; padding:40px 20px; text-align:center; cursor:pointer; transition:all .3s; background:rgba(201,168,76,.03); }
+  .drop-area:hover,.drop-area.dragover { border-color:var(--gold); background:rgba(201,168,76,.07); }
+  .drop-area p { color:rgba(253,246,236,.5); font-size:14px; margin-top:8px; }
+  .drop-icon { font-size:36px; display:block; margin-bottom:8px; }
+
+  .progress-bar-wrap { max-width:700px; margin:-10px auto 20px; padding:0 20px; display:none; }
+  .progress-bar-bg { background:rgba(255,255,255,.08); border-radius:10px; overflow:hidden; height:8px; }
+  .progress-bar-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--rose)); border-radius:10px; transition:width .3s; width:0%; }
+  .progress-text { font-size:12px; color:rgba(253,246,236,.5); margin-top:6px; text-align:center; }
+
+  .stats-bar { max-width:900px; margin:0 auto 20px; padding:12px 24px; background:rgba(201,168,76,.06); border:1px solid var(--border); border-radius:10px; display:none; gap:24px; flex-wrap:wrap; justify-content:center; font-size:13px; color:rgba(253,246,236,.6); }
+  .stats-bar span strong { color:var(--gold); }
+
+  .gallery-container { max-width:1100px; margin:0 auto; padding:0 16px 60px; }
+  .gallery-grid { columns:3; column-gap:12px; }
+  @media(max-width:700px){.gallery-grid{columns:2;}} @media(max-width:400px){.gallery-grid{columns:1;}}
+
+  .photo-card { break-inside:avoid; margin-bottom:12px; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:var(--card); position:relative; cursor:pointer; transition:transform .3s,box-shadow .3s; animation:fadeUp .5s ease both; }
+  .photo-card:hover { transform:translateY(-4px); box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 0 1px var(--gold); }
+  .photo-card img { width:100%; display:block; transition:transform .4s; }
+  .photo-card:hover img { transform:scale(1.03); }
+  .photo-skeleton { width:100%; height:180px; background:rgba(255,255,255,.05); animation:pulse 1.5s infinite; }
+  .photo-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,.75) 0%,transparent 50%); opacity:0; transition:opacity .3s; display:flex; align-items:flex-end; padding:12px; gap:8px; }
+  .photo-card:hover .photo-overlay { opacity:1; }
+  .overlay-btn { padding:6px 12px; border-radius:6px; border:none; cursor:pointer; font-size:12px; font-family:'Hind',sans-serif; }
+  .overlay-btn.download { background:var(--gold); color:var(--deep); font-weight:500; }
+  .overlay-btn.delete { background:rgba(255,80,80,.8); color:white; }
+  .photo-name { font-size:11px; color:rgba(255,255,255,.7); flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; align-self:flex-end; }
+  .gdrive-badge { position:absolute; top:8px; right:8px; background:rgba(0,0,0,.6); border-radius:4px; padding:2px 6px; font-size:10px; color:#4ade80; }
+
+  .empty-state { text-align:center; padding:80px 20px; color:rgba(253,246,236,.25); }
+  .empty-state .empty-icon { font-size:64px; margin-bottom:16px; display:block; }
+  .empty-state p { font-size:16px; }
+
+  #lightbox { position:fixed; inset:0; background:rgba(0,0,0,.92); display:none; align-items:center; justify-content:center; z-index:400; padding:20px; }
+  #lightbox.active { display:flex; }
+  .lightbox-img { max-width:90vw; max-height:85vh; border-radius:8px; object-fit:contain; box-shadow:0 0 80px rgba(0,0,0,.8); }
+  .lb-close { position:absolute; top:20px; right:24px; font-size:28px; color:white; cursor:pointer; background:rgba(255,255,255,.1); border:none; border-radius:50%; width:44px; height:44px; display:flex; align-items:center; justify-content:center; }
+  .lb-download { position:absolute; bottom:20px; background:linear-gradient(135deg,var(--gold),var(--rose)); border:none; border-radius:10px; padding:12px 28px; color:white; font-family:'Hind',sans-serif; font-size:15px; cursor:pointer; font-weight:500; }
+  .lb-nav { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,.1); border:none; color:white; font-size:24px; width:48px; height:48px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+  .lb-nav:hover { background:rgba(201,168,76,.3); }
+  .lb-prev { left:16px; } .lb-next { right:16px; }
+
+  .toast { position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(20px); background:rgba(201,168,76,.9); color:var(--deep); padding:10px 22px; border-radius:8px; font-size:14px; font-weight:500; opacity:0; transition:all .3s; z-index:500; pointer-events:none; }
+  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+  .toast.err { background:rgba(220,80,80,.95); color:white; }
+
+  .logout-btn { position:fixed; top:16px; right:16px; z-index:50; background:rgba(255,255,255,.05); border:1px solid var(--border); color:rgba(253,246,236,.5); padding:7px 14px; border-radius:8px; cursor:pointer; font-size:13px; font-family:'Hind',sans-serif; transition:all .2s; }
+  .logout-btn:hover { color:var(--gold); border-color:var(--gold); }
+
+  .select-mode-bar { display:none; position:fixed; bottom:0; left:0; right:0; background:#1a0d00; border-top:1px solid var(--border); padding:14px 20px; flex-wrap:wrap; gap:10px; justify-content:center; z-index:50; }
+  .select-mode-bar.active { display:flex; }
+  .photo-card.selected { outline:3px solid var(--gold); }
+  .select-checkbox { position:absolute; top:8px; left:8px; width:22px; height:22px; border-radius:50%; border:2px solid white; background:rgba(0,0,0,.4); display:none; align-items:center; justify-content:center; font-size:13px; pointer-events:none; }
+  .select-mode-active .select-checkbox { display:flex; }
+  .photo-card.selected .select-checkbox { background:var(--gold); border-color:var(--gold); }
+
+  .footer { text-align:center; padding:20px; color:rgba(253,246,236,.2); font-size:12px; border-top:1px solid rgba(201,168,76,.1); }
+  .loading-spinner { display:inline-block; width:20px; height:20px; border:2px solid rgba(201,168,76,.3); border-top-color:var(--gold); border-radius:50%; animation:spin .8s linear infinite; }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pulse{0%,100%{opacity:.05}50%{opacity:.1}}
+  @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
 
-<!-- LOGIN SCREEN -->
+<!-- ===== SETUP SCREEN ===== -->
+<div id="setupScreen">
+  <div class="setup-box">
+    <h2>🔧 Google Drive Setup</h2>
+    <p>Pehli baar setup karein — sirf ek baar karna hai</p>
+
+    <div class="step-block">
+      <span class="step-label">STEP 1</span>
+      <h3>Google Cloud Console kholein</h3>
+      <code><a href="https://console.cloud.google.com" target="_blank">https://console.cloud.google.com</a></code>
+      <p>Apne Google account se login karein</p>
+    </div>
+
+    <div class="step-block">
+      <span class="step-label">STEP 2</span>
+      <h3>Naya Project banayein</h3>
+      <p>Top mein "Select a project" → "New Project" → naam dein (jaise: Family Gallery) → Create dabayein</p>
+    </div>
+
+    <div class="step-block">
+      <span class="step-label">STEP 3</span>
+      <h3>Google Drive API Enable karein</h3>
+      <p>Left menu → "APIs & Services" → "Library" → "Google Drive API" search karein → Enable</p>
+    </div>
+
+    <div class="step-block">
+      <span class="step-label">STEP 4</span>
+      <h3>OAuth Consent Screen banayein</h3>
+      <p>"APIs & Services" → "OAuth consent screen" → External chunein → App naam dein → Save karein</p>
+    </div>
+
+    <div class="step-block">
+      <span class="step-label">STEP 5</span>
+      <h3>Credentials banayein</h3>
+      <p><strong style="color:var(--gold)">API Key:</strong> "+ Create Credentials" → "API Key" → copy karein</p>
+      <p style="margin-top:6px"><strong style="color:var(--gold)">OAuth Client ID:</strong> "+ Create Credentials" → "OAuth client ID" → "Web application" → Authorized JS origins mein <code style="background:rgba(0,0,0,.3);border:none;color:#a8d8a8;padding:2px 6px;border-radius:4px;display:inline">http://localhost</code> add karein → Create → copy karein</p>
+    </div>
+
+    <div class="hr"></div>
+
+    <div class="step-block">
+      <span class="step-label">STEP 6</span>
+      <h3>Yahan Paste Karein</h3>
+      <input type="text" class="setup-input" id="setupClientId" placeholder="OAuth 2.0 Client ID (xxxx.apps.googleusercontent.com)">
+      <input type="text" class="setup-input" id="setupApiKey" placeholder="API Key (AIzaSy...)">
+      <input type="text" class="setup-input" id="setupFolderId" placeholder="Google Drive Folder ID (optional)">
+      <div class="setup-note">
+        📁 <strong>Folder ID kaise milega:</strong> Google Drive mein "Shadi Photos" naam ka folder banayein → kholen → URL mein
+        <code style="background:none;border:none;color:var(--gold);padding:0;display:inline">drive.google.com/drive/folders/<u>YAHI_ID_COPY_KAREIN</u></code>
+      </div>
+    </div>
+
+    <button class="btn-setup" onclick="saveSetup()">✅ Setup Poora — Gallery Kholein</button>
+    <div style="text-align:center;margin-top:14px">
+      <button onclick="skipSetup()" style="background:none;border:none;color:rgba(253,246,236,.3);cursor:pointer;font-size:13px;font-family:'Hind',sans-serif;text-decoration:underline">
+        Pehle se setup hai — login karein
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LOGIN SCREEN ===== -->
 <div id="loginScreen">
   <div class="login-box">
     <span class="login-icon">🪷</span>
     <h1>Pariwar Ki Yaadein</h1>
     <p>Sirf pariwar ke liye • Private Gallery</p>
-    <div class="input-group">
-      <input type="text" id="loginName" placeholder="Aapka naam (optional)" autocomplete="off">
-    </div>
-    <div class="input-group">
-      <input type="password" id="loginPassword" placeholder="Password daalein" onkeydown="if(event.key==='Enter')doLogin()">
-    </div>
+    <input type="text" class="inp" id="loginName" placeholder="Aapka naam (optional)" autocomplete="off">
+    <input type="password" class="inp" id="loginPassword" placeholder="Password daalein" onkeydown="if(event.key==='Enter')doLogin()">
     <button class="btn-login" onclick="doLogin()">🔓 Andar Aayein</button>
     <div class="error-msg" id="errorMsg">❌ Galat password! Dobara try karein.</div>
-
   </div>
 </div>
 
-<!-- MANAGE PASSWORDS MODAL -->
+<!-- PASSWORDS MODAL -->
 <div id="manageModal">
   <div class="modal-box">
     <h2>🔑 Passwords Manage Karein</h2>
-    <div class="password-list" id="passwordList"></div>
-    <div style="margin-bottom:12px;font-size:13px;color:rgba(253,246,236,0.5);">Naya password add karein:</div>
+    <div id="passwordList"></div>
+    <div style="margin-bottom:10px;font-size:13px;color:rgba(253,246,236,.5)">Naya password add karein:</div>
     <div class="add-pwd-form">
-      <input type="text" id="newPwdName" placeholder="Naam (jaise: Chacha Ji)" />
-      <input type="password" id="newPwdVal" placeholder="Password" />
+      <input type="text" id="newPwdName" placeholder="Naam">
+      <input type="password" id="newPwdVal" placeholder="Password">
       <button class="btn-add" onclick="addPassword()">Add</button>
     </div>
     <button class="btn-close-modal" onclick="document.getElementById('manageModal').style.display='none'">✕ Band Karein</button>
   </div>
 </div>
 
-<!-- LOGOUT BUTTON -->
 <button class="logout-btn" id="logoutBtn" style="display:none" onclick="logout()">🚪 Logout</button>
 
-<!-- MAIN APP -->
+<!-- ===== MAIN APP ===== -->
 <div id="app">
   <div class="header">
     <span class="header-ornament">❧ ✦ ❧</span>
-    <h1 id="galleryTitle">Shadi Ki Meethi Yaadein</h1>
+    <h1>Shadi Ki Meethi Yaadein</h1>
+    <div id="driveStatus" class="gdrive-status disconnected"><span class="status-dot"></span>Google Drive se connect ho raha hai...</div>
     <p>Pariwar ki private gallery</p>
     <div class="divider"><span>💍</span></div>
   </div>
 
   <div class="toolbar">
-    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">📸 Photos Upload Karein</button>
+    <button class="btn btn-primary" onclick="triggerUpload()">📸 Photos Upload Karein</button>
+    <button class="btn btn-secondary" onclick="loadGallery()">🔄 Refresh</button>
     <button class="btn btn-secondary" onclick="toggleSelectMode()" id="selectBtn">☑️ Select Karein</button>
-    <button class="btn btn-secondary" id="downloadAllBtn" onclick="downloadAll()">⬇️ Sab Download</button>
-    <button class="btn btn-danger" id="adminBtn" style="display:none" onclick="document.getElementById('manageModal').style.display='flex'">🔑 Passwords</button>
+    <button class="btn btn-danger" id="adminBtn" style="display:none" onclick="openManageModal()">🔑 Passwords</button>
     <button class="btn btn-danger" id="clearAllBtn" style="display:none" onclick="clearAll()">🗑️ Sab Hatao</button>
   </div>
 
-  <!-- Upload Zone -->
   <div class="upload-zone">
-    <div class="drop-area" id="dropArea" onclick="document.getElementById('fileInput').click()">
+    <div class="drop-area" id="dropArea" onclick="triggerUpload()">
       <span class="drop-icon">🌸</span>
       <strong style="color:var(--gold);font-size:16px;">Photos Yahan Kheenchein ya Click Karein</strong>
-      <p>JPG, PNG, GIF, WEBP — Ek baar mein kai photos</p>
-      <input type="file" id="fileInput" multiple accept="image/*" onchange="handleFiles(this.files)">
+      <p>JPG, PNG, WEBP — Google Drive mein save hongi • Unlimited storage</p>
+      <input type="file" id="fileInput" multiple accept="image/*" onchange="handleFiles(this.files)" style="display:none">
     </div>
   </div>
 
-  <!-- Stats -->
-  <div class="stats-bar" id="statsBar" style="display:none;">
-    <span>📷 <strong id="photoCount">0</strong> Photos</span>
-    <span>💾 <strong id="storageUsed">0 KB</strong> Memory</span>
-    <span id="welcomeSpan">👋 <strong id="welcomeName">Mehman</strong></span>
+  <div class="progress-bar-wrap" id="progressWrap">
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText"></div>
   </div>
 
-  <!-- Gallery -->
+  <div class="stats-bar" id="statsBar">
+    <span>📷 <strong id="photoCount">0</strong> Photos</span>
+    <span>☁️ Google Drive mein safe</span>
+    <span>👋 <strong id="welcomeName">Mehman</strong></span>
+  </div>
+
   <div class="gallery-container">
     <div class="gallery-grid" id="galleryGrid">
-      <div class="empty-state" id="emptyState">
-        <span class="empty-icon">🌺</span>
-        <p>Abhi koi photo nahi hai<br>Pehli photo upload karein!</p>
-      </div>
+      <div class="empty-state"><span class="empty-icon">🌺</span><p>Gallery load ho rahi hai...<br><span class="loading-spinner" style="display:inline-block;margin-top:12px"></span></p></div>
     </div>
   </div>
 
-  <div class="footer">
-    Aapki private family gallery 🪷 Sirf pariwar ke liye
-  </div>
+  <div class="footer">Aapki private family gallery 🪷 Powered by Google Drive • 15GB Free</div>
 </div>
 
-<!-- Select Mode Bar -->
+<!-- SELECT BAR -->
 <div class="select-mode-bar" id="selectModeBar">
   <button class="btn btn-secondary" onclick="selectAll()">✅ Sab Select</button>
   <button class="btn btn-secondary" id="selectedCount">0 Selected</button>
-  <button class="btn btn-primary" onclick="downloadSelected()">⬇️ Download Selected</button>
-  <button class="btn btn-danger" id="adminDeleteBtn" style="display:none" onclick="deleteSelected()">🗑️ Delete Selected</button>
-  <button class="btn" style="background:rgba(255,255,255,0.05);color:var(--cream)" onclick="toggleSelectMode()">✕ Cancel</button>
+  <button class="btn btn-primary" onclick="downloadSelected()">⬇️ Download</button>
+  <button class="btn btn-danger" id="adminDeleteBtn" style="display:none" onclick="deleteSelected()">🗑️ Delete</button>
+  <button class="btn" style="background:rgba(255,255,255,.05);color:var(--cream)" onclick="toggleSelectMode()">✕ Cancel</button>
 </div>
 
-<!-- Lightbox -->
+<!-- LIGHTBOX -->
 <div id="lightbox" onclick="closeLightbox(event)">
   <button class="lb-nav lb-prev" onclick="event.stopPropagation();navLightbox(-1)">‹</button>
   <img class="lightbox-img" id="lightboxImg" src="" alt="">
   <button class="lb-nav lb-next" onclick="event.stopPropagation();navLightbox(1)">›</button>
   <button class="lb-close" onclick="closeLightbox()">✕</button>
-  <button class="lb-download" onclick="event.stopPropagation();downloadLightboxPhoto()">⬇️ Download</button>
+  <button class="lb-download" onclick="event.stopPropagation();downloadLightboxPhoto()">⬇️ Download Karein</button>
 </div>
 
-<!-- Toast -->
 <div class="toast" id="toast"></div>
 
+<script src="https://apis.google.com/js/api.js"></script>
+<script src="https://accounts.google.com/gsi/client"></script>
 <script>
-// ============ PASSWORD SYSTEM ============
-const PASSWORDS_KEY = 'familyGalleryPasswords';
-const PHOTOS_KEY = 'familyGalleryPhotos';
-const TITLE_KEY = 'familyGalleryTitle';
+const CFG_KEY  = 'familyGalleryConfig';
+const PWD_KEY  = 'familyGalleryPasswords';
 
-function getPasswords() {
-  const saved = localStorage.getItem(PASSWORDS_KEY);
-  if (saved) return JSON.parse(saved);
-  const defaults = [
-    { name: 'Admin (Aap)', password: 'admin123', isAdmin: true },
-    { name: 'Pariwar', password: 'badarawla26', isAdmin: false }
+// ---- CONFIG ----
+function getCfg() { try { return JSON.parse(localStorage.getItem(CFG_KEY)||'{}'); } catch { return {}; } }
+
+window.addEventListener('load', () => {
+  const c = getCfg();
+  if (c.clientId && c.apiKey) {
+    document.getElementById('setupScreen').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+  }
+});
+
+function saveSetup() {
+  const clientId = document.getElementById('setupClientId').value.trim();
+  const apiKey   = document.getElementById('setupApiKey').value.trim();
+  const folderId = document.getElementById('setupFolderId').value.trim();
+  if (!clientId || !apiKey) { showToast('Client ID aur API Key zaroori hai!', true); return; }
+  localStorage.setItem(CFG_KEY, JSON.stringify({ clientId, apiKey, folderId }));
+  document.getElementById('setupScreen').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+}
+
+function skipSetup() {
+  if (!getCfg().clientId) { showToast('Pehle setup karein!', true); return; }
+  document.getElementById('setupScreen').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+}
+
+// ---- PASSWORDS ----
+function getPwds() {
+  const s = localStorage.getItem(PWD_KEY);
+  if (s) return JSON.parse(s);
+  const d = [
+    { name:'Admin (Aap)', password:'admin123', isAdmin:true },
+    { name:'Pariwar',     password:'badarawla26', isAdmin:false }
   ];
-  localStorage.setItem(PASSWORDS_KEY, JSON.stringify(defaults));
-  return defaults;
+  localStorage.setItem(PWD_KEY, JSON.stringify(d));
+  return d;
 }
+function savePwds(p) { localStorage.setItem(PWD_KEY, JSON.stringify(p)); }
 
-function savePasswords(pwds) {
-  localStorage.setItem(PASSWORDS_KEY, JSON.stringify(pwds));
-}
-
-let currentUser = null;
-let isAdmin = false;
+let currentUser = null, isAdmin = false;
 
 function doLogin() {
-  const name = document.getElementById('loginName').value.trim() || 'Pariwar';
-  const pwd = document.getElementById('loginPassword').value;
-  const pwds = getPasswords();
-  const match = pwds.find(p => p.password === pwd);
+  const name = document.getElementById('loginName').value.trim();
+  const pwd  = document.getElementById('loginPassword').value;
+  const match = getPwds().find(p => p.password === pwd);
   if (match) {
-    currentUser = name || match.name;
-    isAdmin = match.isAdmin;
+    currentUser = name || match.name; isAdmin = match.isAdmin;
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('app').style.display = 'block';
     document.getElementById('logoutBtn').style.display = 'block';
-    if (isAdmin) {
-      document.getElementById('adminBtn').style.display = 'inline-flex';
-      document.getElementById('clearAllBtn').style.display = 'inline-flex';
-      document.getElementById('adminDeleteBtn').style.display = 'inline-flex';
-    }
     document.getElementById('welcomeName').textContent = currentUser;
-    loadGallery();
+    if (isAdmin) {
+      ['adminBtn','clearAllBtn','adminDeleteBtn'].forEach(id => document.getElementById(id).style.display = 'inline-flex');
+    }
+    initDrive();
     showToast(`Swaagat hai, ${currentUser}! 🌸`);
   } else {
-    document.getElementById('errorMsg').style.display = 'block';
-    setTimeout(() => document.getElementById('errorMsg').style.display = 'none', 3000);
+    const e = document.getElementById('errorMsg');
+    e.style.display = 'block';
+    setTimeout(() => e.style.display = 'none', 3000);
   }
 }
 
 function logout() {
-  currentUser = null;
-  isAdmin = false;
+  currentUser = null; isAdmin = false; tokenClient = null; accessToken = null;
   document.getElementById('app').style.display = 'none';
   document.getElementById('logoutBtn').style.display = 'none';
   document.getElementById('loginScreen').style.display = 'flex';
   document.getElementById('loginPassword').value = '';
-  document.getElementById('adminBtn').style.display = 'none';
-  document.getElementById('clearAllBtn').style.display = 'none';
 }
 
-// ============ PASSWORD MANAGEMENT ============
-function renderPasswordList() {
-  const pwds = getPasswords();
-  const list = document.getElementById('passwordList');
-  list.innerHTML = pwds.map((p, i) => `
+function openManageModal() { renderPwdList(); document.getElementById('manageModal').style.display = 'flex'; }
+function renderPwdList() {
+  document.getElementById('passwordList').innerHTML = getPwds().map((p,i) => `
     <div class="pwd-item">
       <div>
-        <span>${p.name}</span>
-        <span class="pwd-role">${p.isAdmin ? '👑 Admin' : '👨‍👩‍👧 Pariwar'}</span>
-        <br><small style="color:rgba(253,246,236,0.35);font-size:11px;">Password: ${p.password}</small>
+        <span>${p.name}</span> <span class="pwd-role">${p.isAdmin?'👑 Admin':'👨‍👩‍👧 Pariwar'}</span>
+        <br><small style="color:rgba(253,246,236,.3);font-size:11px">Password: ${p.password}</small>
       </div>
-      ${!p.isAdmin ? `<button class="btn-del" onclick="delPwd(${i})">Hatao</button>` : '<span style="font-size:11px;color:var(--gold);">Main</span>'}
-    </div>
-  `).join('');
+      ${!p.isAdmin?`<button class="btn-del" onclick="delPwd(${i})">Hatao</button>`:'<span style="font-size:11px;color:var(--gold)">Main</span>'}
+    </div>`).join('');
 }
-
-document.getElementById('manageModal').addEventListener('click', function(e) {
-  if (e.target === this) this.style.display = 'none';
-});
-
-document.getElementById('manageModal').addEventListener('transitionend', renderPasswordList);
-const origShow = document.getElementById('adminBtn').onclick;
-document.getElementById('adminBtn').onclick = function() {
-  renderPasswordList();
-  document.getElementById('manageModal').style.display = 'flex';
-};
-
-function delPwd(i) {
-  const pwds = getPasswords();
-  pwds.splice(i, 1);
-  savePasswords(pwds);
-  renderPasswordList();
-  showToast('Password hata diya gaya ✓');
-}
-
+function delPwd(i) { const p=getPwds(); p.splice(i,1); savePwds(p); renderPwdList(); showToast('Password hata diya ✓'); }
 function addPassword() {
-  const name = document.getElementById('newPwdName').value.trim();
-  const pwd = document.getElementById('newPwdVal').value.trim();
-  if (!name || !pwd) { showToast('Naam aur password dono daalein!'); return; }
-  const pwds = getPasswords();
-  pwds.push({ name, password: pwd, isAdmin: false });
-  savePasswords(pwds);
-  document.getElementById('newPwdName').value = '';
-  document.getElementById('newPwdVal').value = '';
-  renderPasswordList();
-  showToast(`"${name}" ka password add ho gaya ✓`);
+  const n=document.getElementById('newPwdName').value.trim(), v=document.getElementById('newPwdVal').value.trim();
+  if (!n||!v) { showToast('Dono fields bharein!'); return; }
+  const p=getPwds(); p.push({name:n,password:v,isAdmin:false}); savePwds(p);
+  document.getElementById('newPwdName').value=''; document.getElementById('newPwdVal').value='';
+  renderPwdList(); showToast(`"${n}" ka password add ho gaya ✓`);
+}
+document.getElementById('manageModal').addEventListener('click', e => { if(e.target===document.getElementById('manageModal')) document.getElementById('manageModal').style.display='none'; });
+
+// ---- GOOGLE DRIVE ----
+let tokenClient=null, accessToken=null, photos=[];
+let lightboxIndex=0, selectedIds=new Set(), selectMode=false;
+
+function initDrive() {
+  const cfg = getCfg();
+  gapi.load('client', async () => {
+    try {
+      await gapi.client.init({ apiKey: cfg.apiKey, discoveryDocs: ['https://www.googleapis.com/discovery/v1/apis/drive/v3/rest'] });
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: cfg.clientId,
+        scope: 'https://www.googleapis.com/auth/drive.file',
+        callback: resp => {
+          if (resp.error) { setStatus(false,'Login failed — dobara try karein'); return; }
+          accessToken = resp.access_token;
+          setStatus(true,'Google Drive Connected ✓');
+          loadGallery();
+        }
+      });
+      tokenClient.requestAccessToken({ prompt:'' });
+    } catch(e) { setStatus(false,'Error: '+e.message); }
+  });
 }
 
-// ============ PHOTO STORAGE ============
-function getPhotos() {
-  try {
-    return JSON.parse(localStorage.getItem(PHOTOS_KEY) || '[]');
-  } catch { return []; }
+function setStatus(ok, msg) {
+  const el = document.getElementById('driveStatus');
+  el.className = 'gdrive-status '+(ok?'connected':'disconnected');
+  el.innerHTML = `<span class="status-dot"></span>${msg}`;
 }
 
-function savePhotos(photos) {
+function ensureAuth(cb) {
+  if (accessToken) { cb(); return; }
+  if (!tokenClient) { showToast('Pehle Google se login karein', true); return; }
+  tokenClient.callback = resp => {
+    if (resp.error) { showToast('Google login failed', true); return; }
+    accessToken = resp.access_token;
+    setStatus(true,'Google Drive Connected ✓');
+    cb();
+  };
+  tokenClient.requestAccessToken({ prompt:'consent' });
+}
+
+async function loadGallery() {
+  if (!accessToken) {
+    document.getElementById('galleryGrid').innerHTML = `
+      <div class="empty-state">
+        <span class="empty-icon">☁️</span>
+        <p>Google Drive se login karein<br>
+        <button onclick="ensureAuth(loadGallery)" style="margin-top:16px;padding:10px 22px;background:linear-gradient(135deg,var(--gold),var(--rose));border:none;border-radius:8px;color:white;cursor:pointer;font-family:'Hind',sans-serif;font-size:14px">🔑 Google se Login Karein</button></p>
+      </div>`;
+    return;
+  }
+  const cfg = getCfg();
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = `<div class="empty-state"><span class="loading-spinner"></span></div>`;
   try {
-    localStorage.setItem(PHOTOS_KEY, JSON.stringify(photos));
+    let q = "mimeType contains 'image/' and trashed=false";
+    if (cfg.folderId) q += ` and '${cfg.folderId}' in parents`;
+    const r = await gapi.client.drive.files.list({
+      q, pageSize:200, orderBy:'createdTime desc',
+      fields:'files(id,name,thumbnailLink,webContentLink,createdTime)'
+    });
+    photos = r.result.files || [];
+    if (!photos.length) {
+      grid.innerHTML = `<div class="empty-state"><span class="empty-icon">🌺</span><p>Koi photo nahi hai — pehli photo upload karein!</p></div>`;
+      document.getElementById('statsBar').style.display = 'none';
+      return;
+    }
+    document.getElementById('statsBar').style.display = 'flex';
+    document.getElementById('photoCount').textContent = photos.length;
+    grid.innerHTML = '';
+    if (selectMode) grid.classList.add('select-mode-active'); else grid.classList.remove('select-mode-active');
+    photos.forEach((photo, i) => {
+      const thumb = photo.thumbnailLink ? photo.thumbnailLink.replace('=s220','=s400') : '';
+      const card = document.createElement('div');
+      card.className = 'photo-card'+(selectedIds.has(photo.id)?' selected':'');
+      card.innerHTML = `
+        <div class="select-checkbox">${selectedIds.has(photo.id)?'✓':''}</div>
+        ${thumb?`<img src="${thumb}" alt="${photo.name}" loading="lazy">`:`<div class="photo-skeleton"></div>`}
+        <div class="gdrive-badge">☁️</div>
+        <div class="photo-overlay">
+          <span class="photo-name">${photo.name}</span>
+          <button class="overlay-btn download" onclick="event.stopPropagation();dlPhoto('${photo.id}','${photo.name.replace(/'/g,"\\'")}')">⬇️</button>
+          ${isAdmin?`<button class="overlay-btn delete" onclick="event.stopPropagation();delPhoto('${photo.id}')">🗑️</button>`:''}
+        </div>`;
+      card.onclick = () => selectMode ? toggleSelect(photo.id) : openLightbox(i);
+      grid.appendChild(card);
+    });
   } catch(e) {
-    showToast('Memory full! Kuch photos delete karein.');
+    showToast('Gallery load nahi hui: '+e.message, true);
+    grid.innerHTML = `<div class="empty-state"><span class="empty-icon">⚠️</span><p>${e.message}</p></div>`;
   }
 }
 
-// ============ UPLOAD ============
+// UPLOAD
+function triggerUpload() { ensureAuth(() => document.getElementById('fileInput').click()); }
+
 const dropArea = document.getElementById('dropArea');
 dropArea.addEventListener('dragover', e => { e.preventDefault(); dropArea.classList.add('dragover'); });
 dropArea.addEventListener('dragleave', () => dropArea.classList.remove('dragover'));
-dropArea.addEventListener('drop', e => {
-  e.preventDefault();
-  dropArea.classList.remove('dragover');
-  handleFiles(e.dataTransfer.files);
-});
+dropArea.addEventListener('drop', e => { e.preventDefault(); dropArea.classList.remove('dragover'); ensureAuth(() => handleFiles(e.dataTransfer.files)); });
 
-function handleFiles(files) {
-  const arr = Array.from(files);
-  let loaded = 0;
-  arr.forEach(file => {
-    if (!file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      const photos = getPhotos();
-      photos.unshift({ id: Date.now() + Math.random(), src: e.target.result, name: file.name, uploadedBy: currentUser, date: new Date().toLocaleDateString('hi-IN') });
-      savePhotos(photos);
-      loaded++;
-      if (loaded === arr.filter(f => f.type.startsWith('image/')).length) {
-        loadGallery();
-        showToast(`${loaded} photo${loaded > 1 ? 'en' : ''} upload ho gayi! 🎉`);
-      }
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-// ============ GALLERY ============
-let lightboxIndex = 0;
-let selectedIds = new Set();
-let selectMode = false;
-
-function loadGallery() {
-  const photos = getPhotos();
-  const grid = document.getElementById('galleryGrid');
-  const empty = document.getElementById('emptyState');
-  const statsBar = document.getElementById('statsBar');
-
-  if (photos.length === 0) {
-    grid.innerHTML = '<div class="empty-state" id="emptyState"><span class="empty-icon">🌺</span><p>Abhi koi photo nahi hai<br>Pehli photo upload karein!</p></div>';
-    statsBar.style.display = 'none';
-    return;
+async function handleFiles(files) {
+  const arr = Array.from(files).filter(f => f.type.startsWith('image/'));
+  if (!arr.length) return;
+  const cfg = getCfg();
+  const pw = document.getElementById('progressWrap');
+  const pf = document.getElementById('progressFill');
+  const pt = document.getElementById('progressText');
+  pw.style.display = 'block';
+  let done = 0;
+  for (const file of arr) {
+    pt.textContent = `Upload: ${file.name} (${done+1}/${arr.length})`;
+    pf.style.width = (done/arr.length*100)+'%';
+    try {
+      const meta = { name: file.name, mimeType: file.type };
+      if (cfg.folderId) meta.parents = [cfg.folderId];
+      const form = new FormData();
+      form.append('metadata', new Blob([JSON.stringify(meta)], { type:'application/json' }));
+      form.append('file', file);
+      await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
+        method:'POST', headers:{ Authorization:'Bearer '+accessToken }, body:form
+      });
+      done++;
+    } catch(e) { showToast(file.name+' upload fail', true); }
   }
-
-  statsBar.style.display = 'flex';
-  document.getElementById('photoCount').textContent = photos.length;
-  const totalBytes = photos.reduce((s, p) => s + (p.src.length * 0.75), 0);
-  document.getElementById('storageUsed').textContent = totalBytes > 1048576 ? (totalBytes/1048576).toFixed(1)+' MB' : Math.round(totalBytes/1024)+' KB';
-
-  grid.innerHTML = '';
-  photos.forEach((photo, i) => {
-    const card = document.createElement('div');
-    card.className = 'photo-card' + (selectedIds.has(photo.id) ? ' selected' : '');
-    card.dataset.id = photo.id;
-    card.innerHTML = `
-      <div class="select-checkbox">${selectedIds.has(photo.id) ? '✓' : ''}</div>
-      <img src="${photo.src}" alt="${photo.name}" loading="lazy">
-      <div class="photo-overlay">
-        <span class="photo-name">${photo.name}</span>
-        <button class="overlay-btn download" onclick="event.stopPropagation();downloadPhoto('${photo.id}')">⬇️</button>
-        ${isAdmin ? `<button class="overlay-btn delete" onclick="event.stopPropagation();deletePhoto('${photo.id}')">🗑️</button>` : ''}
-      </div>
-    `;
-    card.onclick = () => {
-      if (selectMode) toggleSelect(photo.id);
-      else openLightbox(i);
-    };
-    grid.appendChild(card);
-  });
-
-  if (selectMode) grid.classList.add('select-mode-active');
-  else grid.classList.remove('select-mode-active');
-}
-
-function deletePhoto(id) {
-  if (!isAdmin) return;
-  if (!confirm('Yeh photo delete karein?')) return;
-  const photos = getPhotos().filter(p => p.id != id);
-  savePhotos(photos);
+  pf.style.width = '100%';
+  pt.textContent = `${done} photos Google Drive mein save ho gayi! ✓`;
+  setTimeout(() => { pw.style.display='none'; pf.style.width='0%'; }, 2500);
+  showToast(`${done} photo${done>1?'en':''} upload ho gayi! 🎉`);
   loadGallery();
-  showToast('Photo delete ho gayi');
 }
 
-function clearAll() {
-  if (!isAdmin) return;
-  if (!confirm('Kya sach mein SABI photos delete karni hain?')) return;
-  savePhotos([]);
-  loadGallery();
-  showToast('Sari photos delete ho gayi');
-}
-
-// ============ DOWNLOAD ============
-function downloadPhoto(id) {
-  const photo = getPhotos().find(p => p.id == id);
-  if (!photo) return;
+// DOWNLOAD
+function dlPhoto(id, name) {
   const a = document.createElement('a');
-  a.href = photo.src;
-  a.download = photo.name || 'photo.jpg';
-  a.click();
+  a.href = `https://drive.google.com/uc?export=download&id=${id}`;
+  a.download = name; a.target='_blank'; a.click();
   showToast('Download shuru! ⬇️');
 }
+function downloadLightboxPhoto() { const p=photos[lightboxIndex]; if(p) dlPhoto(p.id,p.name); }
 
-async function downloadAll() {
-  const photos = getPhotos();
-  if (!photos.length) { showToast('Koi photo nahi hai!'); return; }
-  showToast(`${photos.length} photos download ho rahi hain...`);
-  for (let i = 0; i < photos.length; i++) {
-    await new Promise(r => setTimeout(r, 300 * i));
-    const a = document.createElement('a');
-    a.href = photos[i].src;
-    a.download = photos[i].name || `photo_${i+1}.jpg`;
-    a.click();
-  }
+// DELETE
+async function delPhoto(id) {
+  if (!isAdmin||!confirm('Yeh photo delete karein?')) return;
+  try { await gapi.client.drive.files.delete({fileId:id}); showToast('Delete ho gayi'); loadGallery(); }
+  catch(e) { showToast('Delete fail: '+e.message,true); }
+}
+async function clearAll() {
+  if (!isAdmin||!confirm('SABI photos delete karni hain?')) return;
+  const cfg=getCfg(); let q="mimeType contains 'image/' and trashed=false";
+  if(cfg.folderId) q+=` and '${cfg.folderId}' in parents`;
+  const r=await gapi.client.drive.files.list({q,fields:'files(id)',pageSize:200});
+  for(const f of (r.result.files||[])) await gapi.client.drive.files.delete({fileId:f.id});
+  showToast('Sab delete ho gayi'); loadGallery();
 }
 
-// ============ SELECT MODE ============
+// SELECT
 function toggleSelectMode() {
-  selectMode = !selectMode;
-  selectedIds.clear();
-  document.getElementById('selectBtn').textContent = selectMode ? '✕ Cancel Select' : '☑️ Select Karein';
-  document.getElementById('selectModeBar').classList.toggle('active', selectMode);
+  selectMode=!selectMode; selectedIds.clear();
+  document.getElementById('selectBtn').textContent=selectMode?'✕ Cancel':'☑️ Select Karein';
+  document.getElementById('selectModeBar').classList.toggle('active',selectMode);
   loadGallery();
 }
-
 function toggleSelect(id) {
-  if (selectedIds.has(id)) selectedIds.delete(id);
-  else selectedIds.add(id);
-  document.getElementById('selectedCount').textContent = `${selectedIds.size} Selected`;
+  if(selectedIds.has(id)) selectedIds.delete(id); else selectedIds.add(id);
+  document.getElementById('selectedCount').textContent=`${selectedIds.size} Selected`;
   loadGallery();
 }
-
-function selectAll() {
-  const photos = getPhotos();
-  photos.forEach(p => selectedIds.add(p.id));
-  document.getElementById('selectedCount').textContent = `${selectedIds.size} Selected`;
-  loadGallery();
-}
-
+function selectAll() { photos.forEach(p=>selectedIds.add(p.id)); document.getElementById('selectedCount').textContent=`${selectedIds.size} Selected`; loadGallery(); }
 async function downloadSelected() {
-  if (!selectedIds.size) { showToast('Pehle photos select karein!'); return; }
-  const photos = getPhotos().filter(p => selectedIds.has(p.id));
-  showToast(`${photos.length} photos download ho rahi hain...`);
-  for (let i = 0; i < photos.length; i++) {
-    await new Promise(r => setTimeout(r, 300 * i));
-    const a = document.createElement('a');
-    a.href = photos[i].src;
-    a.download = photos[i].name || `photo_${i+1}.jpg`;
-    a.click();
-  }
+  if(!selectedIds.size){showToast('Pehle select karein!');return;}
+  for(const id of selectedIds){const p=photos.find(ph=>ph.id===id);if(p){await new Promise(r=>setTimeout(r,400));dlPhoto(p.id,p.name);}}
+}
+async function deleteSelected() {
+  if(!isAdmin||!selectedIds.size||!confirm(`${selectedIds.size} delete karein?`))return;
+  for(const id of selectedIds){try{await gapi.client.drive.files.delete({fileId:id});}catch{}}
+  selectedIds.clear(); loadGallery(); showToast('Delete ho gayi');
 }
 
-function deleteSelected() {
-  if (!isAdmin || !selectedIds.size) return;
-  if (!confirm(`${selectedIds.size} photos delete karein?`)) return;
-  const photos = getPhotos().filter(p => !selectedIds.has(p.id));
-  savePhotos(photos);
-  selectedIds.clear();
-  loadGallery();
-  showToast('Selected photos delete ho gayi');
-}
-
-// ============ LIGHTBOX ============
-function openLightbox(index) {
-  const photos = getPhotos();
-  lightboxIndex = index;
-  document.getElementById('lightboxImg').src = photos[index].src;
+// LIGHTBOX
+function openLightbox(i) {
+  lightboxIndex=i;
+  const p=photos[i];
+  document.getElementById('lightboxImg').src = p.thumbnailLink?p.thumbnailLink.replace('=s220','=s1600'):`https://drive.google.com/thumbnail?id=${p.id}&sz=w1200`;
   document.getElementById('lightbox').classList.add('active');
 }
-
 function closeLightbox(e) {
-  if (!e || e.target === document.getElementById('lightbox') || e.target.classList.contains('lb-close')) {
+  if(!e||e.target===document.getElementById('lightbox')||e.target.classList.contains('lb-close'))
     document.getElementById('lightbox').classList.remove('active');
-  }
 }
-
-function navLightbox(dir) {
-  const photos = getPhotos();
-  lightboxIndex = (lightboxIndex + dir + photos.length) % photos.length;
-  document.getElementById('lightboxImg').src = photos[lightboxIndex].src;
-}
-
-function downloadLightboxPhoto() {
-  const photos = getPhotos();
-  const photo = photos[lightboxIndex];
-  if (!photo) return;
-  const a = document.createElement('a');
-  a.href = photo.src;
-  a.download = photo.name || 'photo.jpg';
-  a.click();
-}
-
-document.addEventListener('keydown', e => {
-  if (document.getElementById('lightbox').classList.contains('active')) {
-    if (e.key === 'ArrowLeft') navLightbox(-1);
-    if (e.key === 'ArrowRight') navLightbox(1);
-    if (e.key === 'Escape') closeLightbox();
+function navLightbox(d) { lightboxIndex=(lightboxIndex+d+photos.length)%photos.length; openLightbox(lightboxIndex); }
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('lightbox').classList.contains('active')){
+    if(e.key==='ArrowLeft')navLightbox(-1);
+    if(e.key==='ArrowRight')navLightbox(1);
+    if(e.key==='Escape')closeLightbox();
   }
 });
 
-// ============ TOAST ============
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 3000);
+// TOAST
+function showToast(msg, isErr) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast show'+(isErr?' err':'');
+  setTimeout(()=>t.className='toast',3000);
 }
 </script>
 </body>
